@@ -1,0 +1,3854 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+      "title": "Setup 1.0.0",
+      "version": "1.0.0"
+  },
+"servers": [
+  {
+      "url": "http://localhost:8080"
+  },
+  {
+      "url": "https://api.digiz.space"
+  },
+  {
+      "url": "https://3k51rscj-8080.inc1.devtunnels.ms"
+  }
+],
+  "components": {
+      "securitySchemes": {
+          "bearerAuth": {
+              "type": "http",
+              "scheme": "bearer"
+          }
+      }
+  },
+  "security": [
+      {
+          "bearerAuth": []
+      }
+  ],
+  "tags": [
+      {
+          "name": "Auth"
+      }
+  ],
+  "paths": {
+      "/api/auth/sign-in": {
+          "post": {
+              "tags": [
+                  "Auth"
+              ],
+              "summary": "Sign in",
+              "requestBody": {
+                  "content": {
+                      "application/json": {
+                          "schema": {
+                              "type": "object",
+                              "example": {
+                                  "email": "admin@gmail.com",
+                                  "password": "admin@123",
+                                  "isLong": true
+                              }
+                          }
+                      }
+                  }
+              },
+              "responses": {
+                  "200": {
+                      "description": "Successful response",
+                      "content": {
+                          "application/json": {}
+                      }
+                  }
+              }
+          }
+      },
+      "/api/auth/forgot-password": {
+          "post": {
+              "tags": [
+                  "Auth"
+              ],
+              "summary": "Forget password",
+              "requestBody": {
+                  "content": {
+                      "application/json": {
+                          "schema": {
+                              "type": "object",
+                              "example": {
+                                  "email": ""
+                              }
+                          }
+                      }
+                  }
+              },
+              "responses": {
+                  "200": {
+                      "description": "Successful response",
+                      "content": {
+                          "application/json": {}
+                      }
+                  }
+              }
+          }
+      },
+      "/api/auth/reset-password": {
+          "post": {
+              "tags": [
+                  "Auth"
+              ],
+              "summary": "Reset password",
+              "requestBody": {
+                  "content": {
+                      "application/json": {
+                          "schema": {
+                              "type": "object",
+                              "example": {
+                                      "password": "",
+                                      "email": ""
+                              }
+                          }
+                      }
+                  }
+              },
+              "responses": {
+                  "200": {
+                      "description": "Successful response",
+                      "content": {
+                          "application/json": {}
+                      }
+                  }
+              }
+          }
+      },
+      "/api/company/roles": {
+          "post": {
+              "tags": [
+                  "Roles"
+              ],
+              "summary": "Add Roles",
+              "requestBody": {
+                  "content": {
+                      "application/json": {
+                          "schema": {
+                              "type": "object",
+                              "example": {
+                                    "name": ""
+                              }
+                          }
+                      }
+                  }
+              },
+              "responses": {
+                  "200": {
+                      "description": "Successful response",
+                      "content": {
+                          "application/json": {}
+                      }
+                  }
+              }
+          },
+           "get": {
+            "tags": [
+            "Roles"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    }
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    }
+                },
+                {
+                    "name": "filters.roleId",
+                    "in": "query",
+                    "schema": {
+                    "type": "string"
+                    },
+                    "required": false
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "schema": {
+                    "type": "string"
+                    },
+                    "required": false
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": {
+                    "type": "string",
+                    "example": "roleId"
+                    },
+                    "required": false
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": {
+                    "type": "string",
+                    "example": "asc/desc"
+                    },
+                    "required": false
+                }
+            ],
+            "summary": "Get all Roles",
+            "responses": {
+                "200": {
+                    "description": "Successful response",
+                    "content": {
+                    "application/json": {}
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized"
+                },
+                "500": {
+                    "description": "Internal Server Error"
+                }
+            }
+        }
+      },
+      "/api/company/create-company": {
+            "post": {
+            "tags": ["Company"],
+            "summary": "Create Company",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "companyName": {
+                        "type": "string",
+                        "example": "ABC Industries Pvt. Ltd."
+                        },
+                        "companyWebsite": {
+                        "type": "string",
+                        "example": "https://www.abcindustries.com"
+                        },
+                        "companyEmail": {
+                        "type": "string",
+                        "example": "info@abcindustries.com"
+                        },
+                        "companyAddress": {
+                        "type": "string",
+                        "example": "123 Corporate Park, Mumbai, India"
+                        }
+                    },
+                    "required": ["companyName","companyEmail", "companyWebsite", "companyAddress"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": {
+                "description": "Company created successfully",
+                "content": { "application/json": {} }
+                },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+      },
+      "/api/company/get-company": {
+            "get": {
+            "tags": ["Company"],
+            "summary": "Get all Companies",
+            "parameters": [
+                {
+                "name": "page",
+                "in": "query",
+                "schema": { "type": "number", "example": 1 },
+                "required": false
+                },
+                {
+                "name": "limit",
+                "in": "query",
+                "schema": { "type": "number", "example": 10 },
+                "required": false
+                },
+                {
+                "name": "filters.companyId",
+                "in": "query",
+                "schema": { "type": "string", "example": "" },
+                "required": false
+                },
+                {
+                "name": "search.companyName",
+                "in": "query",
+                "schema": { "type": "string", "example": "" },
+                "required": false
+                },
+                {
+                "name": "search.website",
+                "in": "query",
+                "schema": { "type": "string", "example": "" },
+                "required": false
+                },
+                {
+                "name": "search.emailId",
+                "in": "query",
+                "schema": { "type": "string", "example": "" },
+                "required": false
+                },
+                {
+                "name": "search.address",
+                "in": "query",
+                "schema": { "type": "string", "example": "" },
+                "required": false
+                },
+                {
+                "name": "sortBy",
+                "in": "query",
+                "schema": { "type": "string", "example": "companyId" },
+                "required": false
+                },
+                {
+                "name": "sortOrder",
+                "in": "query",
+                "schema": { "type": "string", "example": "asc/desc" },
+                "required": false
+                }
+            ],
+            "responses": {
+                "200": {
+                "description": "Company list fetched successfully",
+                "content": { "application/json": {} }
+                },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+      },
+      "/api/company/update-company/{companyId}": {
+            "put": {
+            "tags": ["Company"],
+            "summary": "Update Company Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                {
+                "name": "companyId",
+                "in": "path",
+                "required": true,
+                "description": "Company ID"
+                }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "companyName": {
+                        "type": "string",
+                        "example": "digitalzone"
+                        },
+                        "companyWebsite": {
+                        "type": "string",
+                        "example": "https://www.digitalzone.com"
+                        },
+                        "companyEmail": {
+                        "type": "string",
+                        "example": "contact@digitalzone.com"
+                        },
+                        "companyAddress": {
+                        "type": "string",
+                        "example": "Baner, Pune, India"
+                        }
+                    },
+                    "required": ["companyName","companyWebsite", "companyAddress", "companyEmail"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": {
+                "description": "Company updated successfully",
+                "content": { "application/json": {} }
+                },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Company Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+       },
+      "/api/company/delete-company/{companyId}": {
+            "delete": {
+            "tags": ["Company"],
+            "summary": "Delete Company",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                {
+                "name": "companyId",
+                "in": "path",
+                "required": true,
+                "description": "Company ID"
+                }
+            ],
+            "responses": {
+                "200": {
+                "description": "Company deleted successfully",
+                "content": { "application/json": {} }
+                },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Company Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+       },
+       "/api/company/campaign/create-campaign": {
+            "post": {
+            "tags": ["Campaign"],
+            "summary": "Create Campaign",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "campaignName": {
+                        "type": "string",
+                        "example": "Summer Sale Campaign"
+                        },
+                        "companyId": {
+                        "type": "integer",
+                        "example": 1
+                        }
+                    },
+                    "required": ["campaignName", "companyId"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": {
+                "description": "Campaign created successfully",
+                "content": { "application/json": {} }
+                },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/campaign/get-campaigns": {
+            "get": {
+                "tags": ["Campaign"],
+                "summary": "Get all Campaigns",
+                    "parameters": [
+                        { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                        { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                        { "name": "filters.campaignId", "in": "query", "schema": { "type": "string", "example": "" }, "required": false },
+                        { "name": "search.campaignName", "in": "query", "schema": { "type": "string", "example": "" }, "required": false },
+                        { "name": "filters.companyId", "in": "query", "schema": { "type": "string", "example": "" }, "required": false },
+                        { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "campaignId" }, "required": false },
+                        { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+                    ],
+                    "responses": {
+                        "200": {
+                        "description": "Campaign list fetched successfully",
+                        "content": { "application/json": {} }
+                        },
+                        "401": { "description": "Unauthorized" },
+                        "500": { "description": "Internal Server Error" }
+                    }
+            }
+        },
+        "/api/company/campaign/update-campaign/{campaignId}": {
+            "put": {
+            "tags": ["Campaign"],
+            "summary": "Update Campaign Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "campaignId", "in": "path", "required": true, "description": "Campaign ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "campaignName": { "type": "string", "example": "Updated Summer Campaign" },
+                        "companyId": { "type": "integer", "example": 1 }
+                    },
+                    "required": ["campaignName", "companyId"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": {
+                "description": "Campaign updated successfully",
+                "content": { "application/json": {} }
+                },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Campaign Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/campaign/delete-campaign/{campaignId}": {
+                "delete": {
+                "tags": ["Campaign"],
+                "summary": "Delete Campaign",
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "name": "campaignId", "in": "path", "required": true, "description": "Campaign ID" }
+                ],
+                "responses": {
+                    "200": {
+                    "description": "Campaign deleted successfully",
+                    "content": { "application/json": {} }
+                    },
+                    "400": { "description": "Bad Request" },
+                    "401": { "description": "Unauthorized" },
+                    "404": { "description": "Campaign Not Found" },
+                    "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/industry/create-industry": {
+            "post": {
+            "tags": ["Industry"],
+            "summary": "Create Industry",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "industryName": { "type": "string", "example": "Healthcare" }
+                    },
+                    "required": ["industryName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Industry created successfully", "content": { "application/json": {} } },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Industry already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/industry/get-industry": {
+            "get": {
+            "tags": ["Industry"],
+            "summary": "Get all Industries",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.industryName", "in": "query", "schema": { "type": "string", "example": "Healthcare" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "industryId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Industry list fetched successfully", "content": { "application/json": {} } },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/industry/update-industry/{industryId}": {
+            "put": {
+            "tags": ["Industry"],
+            "summary": "Update Industry Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "industryId", "in": "path", "required": true, "description": "Industry ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "industryName": { "type": "string", "example": "Updated Healthcare" }
+                    },
+                    "required": ["industryName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Industry updated successfully", "content": { "application/json": {} } },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Industry Not Found" },
+                "409": { "description": "Duplicate Industry Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/industry/delete-industry/{industryId}": {
+            "delete": {
+            "tags": ["Industry"],
+            "summary": "Delete Industry",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "industryId", "in": "path", "required": true, "description": "Industry ID" }
+            ],
+            "responses": {
+                "200": { "description": "Industry deleted successfully", "content": { "application/json": {} } },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Industry Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-function/create-job-function": {
+            "post": {
+            "tags": ["JobFunction"],
+            "summary": "Create Job Function",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "jobFunctionName": { "type": "string", "example": "Software Development" }
+                    },
+                    "required": ["jobFunctionName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Job function created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Job Function already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-function/get-job-function": {
+            "get": {
+            "tags": ["JobFunction"],
+            "summary": "Get all Job Functions",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.jobFunctionName", "in": "query", "schema": { "type": "string", "example": "Software Development" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "jobFunctionId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Job function list fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-function/update-job-function/{jobFunctionId}": {
+            "put": {
+            "tags": ["JobFunction"],
+            "summary": "Update Job Function Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "jobFunctionId", "in": "path", "required": true, "description": "Job Function ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "jobFunctionName": { "type": "string", "example": "Updated Software Development" }
+                    },
+                    "required": ["jobFunctionName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Job function updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Job Function Not Found" },
+                "409": { "description": "Duplicate Job Function Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-function/delete-job-function/{jobFunctionId}": {
+            "delete": {
+            "tags": ["JobFunction"],
+            "summary": "Delete Job Function",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "jobFunctionId", "in": "path", "required": true, "description": "Job Function ID" }
+            ],
+            "responses": {
+                "200": { "description": "Job function deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Job Function Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-level/create-job-level": {
+            "post": {
+            "tags": ["JobLevel"],
+            "summary": "Create Job Level",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "jobLevelName": { "type": "string", "example": "Senior" }
+                    },
+                    "required": ["jobLevelName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Job level created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Job Level already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-level/get-job-level": {
+            "get": {
+            "tags": ["JobLevel"],
+            "summary": "Get all Job Levels",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.jobLevelName", "in": "query", "schema": { "type": "string", "example": "Senior" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "jobLevelId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Job level list fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-level/update-job-level/{jobLevelId}": {
+            "put": {
+            "tags": ["JobLevel"],
+            "summary": "Update Job Level Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "jobLevelId", "in": "path", "required": true, "description": "Job Level ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "jobLevelName": { "type": "string", "example": "Lead" }
+                    },
+                    "required": ["jobLevelName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Job level updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Job Level Not Found" },
+                "409": { "description": "Duplicate Job Level Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/job-level/delete-job-level/{jobLevelId}": {
+            "delete": {
+            "tags": ["JobLevel"],
+            "summary": "Delete Job Level",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "jobLevelId", "in": "path", "required": true, "description": "Job Level ID" }
+            ],
+            "responses": {
+                "200": { "description": "Job level deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Job Level Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/region/create-region": {
+            "post": {
+            "tags": ["Region"],
+            "summary": "Create Region",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "regionName": { "type": "string", "example": "North America" }
+                    },
+                    "required": ["regionName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Region created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Region already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/region/get-region": {
+            "get": {
+            "tags": ["Region"],
+            "summary": "Get all Regions",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.regionName", "in": "query", "schema": { "type": "string", "example": "North America" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "regionId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Region list fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/region/update-region/{regionId}": {
+            "put": {
+            "tags": ["Region"],
+            "summary": "Update Region Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "regionId", "in": "path", "required": true, "description": "Region ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "regionName": { "type": "string", "example": "Updated North America" }
+                    },
+                    "required": ["regionName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Region updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Region Not Found" },
+                "409": { "description": "Duplicate Region Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/region/delete-region/{regionId}": {
+            "delete": {
+            "tags": ["Region"],
+            "summary": "Delete Region",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "regionId", "in": "path", "required": true, "description": "Region ID" }
+            ],
+            "responses": {
+                "200": { "description": "Region deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Region Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/leadtype/create-leadtype": {
+            "post": {
+            "tags": ["Lead Type"],
+            "summary": "Create Lead Type",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "leadTypeName": { "type": "string", "example": "North America" }
+                    },
+                    "required": ["leadTypeName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "lead Type created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "lead Type already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/leadtype/get-leadtype": {
+            "get": {
+            "tags": ["Lead Type"],
+            "summary": "Get all Lead Type",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.leadTypeName", "in": "query", "schema": { "type": "string", "example": "North America" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "leadTypeId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Lead Type list fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/leadtype/update-leadtype/{leadTypeId}": {
+            "put": {
+            "tags": ["Lead Type"],
+            "summary": "Update Lead Type Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "leadTypeId", "in": "path", "required": true, "description": "Lead Type ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "leadTypeName": { "type": "string", "example": "Updated North America" }
+                    },
+                    "required": ["leadTypeName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "leadTypeName updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "leadTypeName Not Found" },
+                "409": { "description": "Duplicate leadTypeName Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/leadtype/delete-leadtype/{leadTypeId}": {
+            "delete": {
+            "tags": ["Lead Type"],
+            "summary": "Delete Lead Type",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "leadTypeId", "in": "path", "required": true, "description": "Region ID" }
+            ],
+            "responses": {
+                "200": { "description": "Lead Type deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Lead Type Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/subject/create-subject": {
+            "post": {
+            "tags": ["Subject"],
+            "summary": "Create Subject",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "subjectName": { "type": "string", "example": "North America" },
+                        "subjectSummary": { "type": "string", "example": "North America" },
+                         "campaignId": { "type": "number", "example": 0 },
+                         "jobFunctionId": { "type": "number", "example": 0 },
+                         "jobLevelId": { "type": "number", "example": 0 },
+                         "industryId": { "type": "number", "example": 0 },
+                         "regionId": { "type": "number", "example": 0 },
+                         "companyId": { "type": "number", "example": 0 }
+                    },
+                    "required": ["subjectName","campaignId","companyId","jobFunctionId","jobLevelId", "industryId", "regionId", "companyId"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Subject created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Subject already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/subject/get-subject": {
+            "get": {
+            "tags": ["Subject"],
+            "summary": "Get all Subject",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.subjectName", "in": "query", "schema": { "type": "string", "example": "North America" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "leadTypeId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Subject list fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/subject/{subjectId}": {
+            "get": {
+                "tags": ["Subject"],
+                "summary": "Get Subject by ID",
+                "description": "Fetch a single subject by its subjectId, including related company and campaign details.",
+                "parameters": [
+                {
+                    "name": "subjectId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer",
+                    "example": 12
+                    },
+                    "description": "Unique ID of the subject to fetch"
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Subject fetched successfully",
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "data": {
+                            "type": "object",
+                            "properties": {
+                                "subjectId": { "type": "integer", "example": 12 },
+                                "subjectName": { "type": "string", "example": "Marketing Outreach Q4" },
+                                "subjectSummary": { "type": "string", "example": "Outreach strategy for Q4 email campaign" },
+                                "company": {
+                                "type": "object",
+                                "properties": {
+                                    "companyId": { "type": "integer", "example": 3 },
+                                    "companyName": { "type": "string", "example": "Zeplinix Pvt Ltd" }
+                                }
+                                },
+                                "campaign": {
+                                "type": "object",
+                                "properties": {
+                                    "campaignId": { "type": "integer", "example": 8 },
+                                    "campaignName": { "type": "string", "example": "Winter Discount Blast" }
+                                }
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": { "description": "Invalid request — Subject ID missing or invalid." },
+                "404": { "description": "Subject not found" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/subject/update-subject/{subjectId}": {
+            "put": {
+            "tags": ["Subject"],
+            "summary": "Update Subject Details",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "subjectId", "in": "path", "required": true, "description": "Subject ID" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "subjectName": { "type": "string", "example": "Updated North America" }
+                    },
+                    "required": ["subjectName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Subject updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Subject Not Found" },
+                "409": { "description": "Duplicate Subject Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/subject/delete-subject/{subjectId}": {
+            "delete": {
+            "tags": ["Subject"],
+            "summary": "Delete Subject",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "subjectId", "in": "path", "required": true, "description": "Subject Id" }
+            ],
+            "responses": {
+                "200": { "description": "Subject deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Subject Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/email-template/create": {
+            "post": {
+            "tags": ["Email Template"],
+            "summary": "Create Email Template",
+            "security": [{ "bearerAuth": [] }],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "templateName": { "type": "string", "example": "North America" },
+                        "emailSubject": { "type": "string", "example": "North America" },
+                        "templateData": { "type": "string", "example": "North America" },
+                        "templateSummary": { "type": "string", "example": "North America" },
+                         "campaignId": { "type": "number", "example": 0 },
+                         "companyId": { "type": "number", "example": 0 },
+                         "subjectId": { "type": "number", "example": 0 }
+                    },
+                    "required": ["templateName","emailSubject","templateData","campaignId","companyId","subjectId"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "201": { "description": "Email Template created successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "409": { "description": "Email Template already exists" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/email-template/ai-model-create": {
+            "post": {
+                "tags": ["Email Template"],
+                "summary": "Generate Email Template using AI Model",
+                "description": "This API uses OpenAI to generate an email template based on the provided prompt. It returns the generated HTML template as a response.",
+                "security": [{ "bearerAuth": [] }],
+                "requestBody": {
+                "required": true,
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                        "userPrompt": {
+                            "type": "string",
+                            "example": "Create a promotional email template for Diwali Sale with 50% discount and call-to-action button."
+                        }
+                        },
+                        "required": ["userPrompt"]
+                    }
+                    }
+                }
+                },
+                "responses": {
+                "200": {
+                    "description": "AI-generated email template HTML returned successfully",
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "html": {
+                            "type": "string",
+                            "example": "<table style='width:100%;background:#fff;padding:20px'><tr><td><h1>Diwali Sale 50% Off</h1><p>Celebrate Diwali with our exclusive discounts!</p><a href='#' style='background:#ff6600;color:#fff;padding:10px 20px;border-radius:4px;text-decoration:none;'>Shop Now</a></td></tr></table>"
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": { "description": "Bad Request - Missing or invalid parameters" },
+                "401": { "description": "Unauthorized - Invalid or missing token" },
+                "500": { "description": "Internal Server Error - Failed to generate email template" }
+                }
+            }
+        },
+        "/api/company/email-template/get": {
+            "get": {
+            "tags": ["Email Template"],
+            "summary": "Get all Email Template",
+            "parameters": [
+                { "name": "page", "in": "query", "schema": { "type": "number", "example": 1 }, "required": false },
+                { "name": "limit", "in": "query", "schema": { "type": "number", "example": 10 }, "required": false },
+                { "name": "search.templateName", "in": "query", "schema": { "type": "string", "example": "North America" }, "required": false },
+                { "name": "sortBy", "in": "query", "schema": { "type": "string", "example": "emailTemplateId" }, "required": false },
+                { "name": "sortOrder", "in": "query", "schema": { "type": "string", "example": "asc/desc" }, "required": false }
+            ],
+            "responses": {
+                "200": { "description": "Email Template fetched successfully" },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/{emailTemplateId}": {
+            "get": {
+                "tags": ["Email Template"],
+                "summary": "Get Email Template by ID",
+                "description": "Fetch a single email template by its emailTemplateId, including template content and metadata.",
+                "parameters": [
+                {
+                    "name": "emailTemplateId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer",
+                    "example": 15
+                    },
+                    "description": "Unique ID of the email template to fetch"
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Email template fetched successfully",
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "data": {
+                            "type": "object",
+                            "properties": {
+                                "emailTemplateId": { "type": "integer", "example": 15 },
+                                "templateName": { "type": "string", "example": "Welcome Email" },
+                                "emailSubject": { "type": "string", "example": "Welcome to Our Platform!" },
+                                "templateData": { 
+                                "type": "string", 
+                                "example": "<html><body><h1>Welcome!</h1><p>Thank you for joining us.</p></body></html>" 
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": {
+                    "description": "Invalid request — Email template ID missing or invalid."
+                },
+                "404": {
+                    "description": "Email template not found"
+                },
+                "500": {
+                    "description": "Internal Server Error"
+                }
+                }
+            }
+        },
+        "/api/company/email-template/update/{emailTemplateId}": {
+            "put": {
+            "tags": ["Email Template"],
+            "summary": "Update Email Template",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "emailTemplateId", "in": "path", "required": true, "description": "Email Template Id" }
+            ],
+            "requestBody": {
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "templateName": { "type": "string", "example": "Updated North America" },
+                        "emailSubject": { "type": "string", "example": "Updated North America" },
+                        "templateData": { "type": "string", "example": "Updated North America" }
+                    },
+                    "required": ["templateName"]
+                    }
+                }
+                }
+            },
+            "responses": {
+                "200": { "description": "Subject updated successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Subject Not Found" },
+                "409": { "description": "Duplicate Subject Name" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/email-template/delete/{emailTemplateId}": {
+            "delete": {
+            "tags": ["Email Template"],
+            "summary": "Delete Email Template",
+            "security": [{ "bearerAuth": [] }],
+            "parameters": [
+                { "name": "emailTemplateId", "in": "path", "required": true, "description": "Email Template Id" }
+            ],
+            "responses": {
+                "200": { "description": "Email Template deleted successfully" },
+                "400": { "description": "Bad Request" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Email Template Not Found" },
+                "500": { "description": "Internal Server Error" }
+            }
+            }
+        },
+        "/api/company/upload-prospectlist": {
+            "post": {
+                "tags": [
+                "Prospect List"
+                ],
+                "summary": "Import Prospect List",
+                "security": [
+                {
+                    "bearerAuth": []
+                }
+                ],
+                  "requestBody": {
+                        "content": {
+                            "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                "file": {
+                                    "type": "string",
+                                    "format": "binary",
+                                    "example": ".xls"
+                                },
+                                "campaignId": {
+                                    "type": "number",
+                                    "example": 0
+                                },
+                                "companyId": {
+                                    "type": "number",
+                                    "example": 0
+                                },
+                                "leadTypeId": {
+                                    "type": "number",
+                                    "example": 0
+                                },
+                                "subjectId": {
+                                    "type": "number",
+                                    "example": 0
+                                }
+                                },
+                                "required": [
+                                "file","campaignId"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                "200": {
+                    "description": "Prostpect List Imported successfully",
+                    "content": {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                        "schema": {
+                            "type": "string",
+                            "format": "binary"
+                        }
+                    }
+                    }
+                },
+                "400": {
+                    "description": "Bad Request"
+                },
+                "404": {
+                    "description": "review Type not found"
+                },
+                "401": {
+                    "description": "Unauthorized"
+                },
+                "500": {
+                    "description": "Internal Server Error"
+                }
+                }
+            }
+        },
+        "/api/company/get-campaign-users/{campaignId}/company/{companyId}/subject/{subjectId}": {
+            "get": {
+                "tags": ["Prospect List"],
+                "summary": "Get all prospects by campaign",
+                "parameters": [
+                {
+                    "name": "campaignId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the campaign to fetch prospects for"
+                },
+                {
+                    "name": "companyId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the company to fetch prospects for"
+                },
+                {
+                    "name": "subjectId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the subject to fetch prospects for"
+                },
+                {
+                    "name": "page",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 1 },
+                    "required": false,
+                    "description": "Page number for pagination"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 10 },
+                    "required": false,
+                    "description": "Number of records per page"
+                },
+                {
+                    "name": "search.prospectUserName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "John Doe" },
+                    "required": false,
+                    "description": "Search by prospect name or email"
+                },
+                {
+                    "name": "search.companyName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "ABC Industries Pvt. Ltd." },
+                    "required": false,
+                    "description": "Search by company name"
+                },
+                {
+                    "name": "search.leadTypeName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "leadTypeName" },
+                    "required": false,
+                    "description": "Search by lead type name"
+                },
+                {
+                    "name": "search.industryName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "healthcare" },
+                    "required": false,
+                    "description": "Search by industry"
+                },
+                {
+                    "name": "search.jobFunctionName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "Software Development" },
+                    "required": false,
+                    "description": "Search by Job Function"
+                },
+                {
+                    "name": "search.jobLevelName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "Senior" },
+                    "required": false,
+                    "description": "Search by Job Level"
+                },
+                {
+                    "name": "search.regionName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "North America" },
+                    "required": false,
+                    "description": "Search by Region Name"
+                },
+                {
+                    "name": "filters.companyId",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 5 },
+                    "required": false,
+                    "description": "Filter by company ID"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "prospectUserId" },
+                    "required": false,
+                    "description": "Field to sort by"
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "asc/desc" },
+                    "required": false,
+                    "description": "Sort order (ascending or descending)"
+                }
+                ],
+                "responses": {
+                "200": { "description": "Prospect users fetched successfully" },
+                "400": { "description": "Campaign ID is required" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Campaign not found" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/get-filtered-prospects/{companyId}/campaign/{campaignId}/prospects": {
+            "get": {
+                "tags": ["Prospect List"],
+                "summary": "Get all prospects by campaign with optional filters",
+                "parameters": [
+                    {
+                    "name": "companyId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "number", "example": 5 },
+                    "description": "ID of the company"
+                    },
+                    {
+                    "name": "campaignId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "number", "example": 123 },
+                    "description": "ID of the campaign"
+                    },
+                    {
+                    "name": "filters[companyId]",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 5 },
+                    "required": false,
+                    "description": "Filter by company ID"
+                    },
+                    {
+                    "name": "filters[industryId]",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 3 },
+                    "required": false,
+                    "description": "Filter prospects by industry ID"
+                    },
+                    {
+                    "name": "filters[jobFunctionId]",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 7 },
+                    "required": false,
+                    "description": "Filter prospects by job function ID"
+                    },
+                    {
+                    "name": "filters[jobLevelId]",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 4 },
+                    "required": false,
+                    "description": "Filter prospects by job level ID"
+                    },
+                    {
+                    "name": "filters[regionId]",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 2 },
+                    "required": false,
+                    "description": "Filter prospects by region ID"
+                    },
+                    {
+                    "name": "page",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 1 },
+                    "required": false,
+                    "description": "Page number for pagination"
+                    },
+                    {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 10 },
+                    "required": false,
+                    "description": "Number of records per page"
+                    },
+                    {
+                    "name": "search[prospectUserName]",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "John Doe" },
+                    "required": false,
+                    "description": "Search prospects by first name, last name, or email address"
+                    },
+                    {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "campaignId" },
+                    "required": false,
+                    "description": "Field to sort results by"
+                    },
+                    {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": { 
+                        "type": "string", 
+                        "enum": ["asc", "desc"],
+                        "example": "desc" 
+                    },
+                    "required": false,
+                    "description": "Sort order (asc for ascending, desc for descending)"
+                    },
+                    {
+                    "name": "include",
+                    "in": "query",
+                    "schema": { 
+                        "type": "string", 
+                        "example": "campaign-users,campaign-prospect-users" 
+                    },
+                    "required": false,
+                    "description": "Comma-separated list of relations to include"
+                    }
+                ],
+                "responses": {
+                    "200": { 
+                    "description": "Prospects fetched successfully",
+                    "content": {
+                        "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "page": { "type": "number", "example": 1 },
+                            "limit": { "type": "number", "example": 10 },
+                            "total": { "type": "number", "example": 100 },
+                            "totalPages": { "type": "number", "example": 10 },
+                            "filters": { 
+                                "type": "object",
+                                "example": {
+                                "companyId": 5,
+                                "industryId": 3,
+                                "jobFunctionId": 7,
+                                "jobLevelId": 4,
+                                "regionId": 2
+                                }
+                            },
+                            "data": {
+                                "type": "array",
+                                "items": { "type": "object" }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    },
+                    "400": { 
+                    "description": "Bad Request - Campaign ID is required",
+                    "content": {
+                        "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                            "code": { "type": "string", "example": "BAD_REQUEST" },
+                            "message": { "type": "string", "example": "Campaign ID is required" }
+                            }
+                        }
+                        }
+                    }
+                    },
+                    "401": { "description": "Unauthorized" },
+                    "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/test-email":{
+            "post": {
+                "tags": ["Email Broadcast"],
+                "summary": "Send broadcast emails to multiple email addresses using a template",
+                "description": "This API sends emails to all provided email IDs using the specified email template. The template content is fetched from the database based on `emailTemplateId`.",
+                "security": [{ "bearerAuth": [] }],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "emailIds": {
+                            "type": "array",
+                            "items": { "type": "string", "format": "email" },
+                            "example": ["abc@example.com", "xyz@test.com"],
+                            "description": "List of email addresses to send the broadcast"
+                            },
+                            "testSubject": {
+                            "type": "string",
+                            "example": "Exciting Diwali Offers!",
+                            "description": "Subject of the email"
+                            },
+                            "emailTemplateId": {
+                            "type": "integer",
+                            "example": 123,
+                            "description": "ID of the email template to use"
+                            }
+                        },
+                        "required": ["emailIds", "testSubject", "emailTemplateId"]
+                        }
+                    }
+                    }
+                },
+                "responses": {
+                    "201": {
+                    "description": "Broadcast emails sent successfully",
+                    "content": {
+                        "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                            "code": {
+                                "type": "integer",
+                                "example": 200
+                            },
+                            "message": {
+                                "type": "string",
+                                "example": "Broadcast emails sent successfully to 2 recipients"
+                            },
+                            "sentCount": {
+                                "type": "integer",
+                                "example": 2
+                            }
+                            }
+                        }
+                        }
+                    }
+                    },
+                    "400": {
+                    "description": "Bad Request - Missing or invalid parameters"
+                    },
+                    "401": {
+                    "description": "Unauthorized - Invalid or missing token"
+                    },
+                    "404": {
+                    "description": "Email Template not found"
+                    },
+                    "500": {
+                    "description": "Internal Server Error - Failed to send broadcast emails"
+                    }
+                }
+        }
+        },
+        "/api/company/verifying-emails/{campaignId}/company/{companyId}/subject/{subjectId}": {
+        "post": {
+            "tags": ["Email Verification"],
+            "summary": "Upload prospect users' CSV to MillionVerifier for email verification",
+            "description": "This endpoint fetches all prospect users under a specific campaign, company, and subject. It dynamically generates a CSV file and uploads it to the MillionVerifier bulk API for email verification. The response includes MillionVerifier’s `file_id`, `status`, and related details.",
+            "security": [
+            {
+                "bearerAuth": []
+            }
+            ],
+            "parameters": [
+            {
+                "name": "campaignId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                "type": "integer"
+                },
+                "example": 12,
+                "description": "Unique ID of the campaign for which emails are being verified"
+            },
+            {
+                "name": "companyId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                "type": "integer"
+                },
+                "example": 45,
+                "description": "Unique ID of the company associated with the campaign"
+            },
+            {
+                "name": "subjectId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                "type": "integer"
+                },
+                "example": 78,
+                "description": "Unique ID of the subject (email content/topic context)"
+            }
+            ],
+            "responses": {
+            "200": {
+                "description": "CSV file generated and successfully uploaded to MillionVerifier",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "message": {
+                        "type": "string",
+                        "example": "CSV file generated and sent successfully"
+                        },
+                        "thirdPartyResponse": {
+                        "type": "object",
+                        "properties": {
+                            "file_id": {
+                            "type": "string",
+                            "example": "29628027"
+                            },
+                            "file_name": {
+                            "type": "string",
+                            "example": "prospect_users_1729406412.csv"
+                            },
+                            "status": {
+                            "type": "string",
+                            "example": "processing"
+                            },
+                            "unique_emails": {
+                            "type": "integer",
+                            "example": 250
+                            },
+                            "updated_at": {
+                            "type": "string",
+                            "example": "2025-10-20 08:11:05"
+                            },
+                            "createdate": {
+                            "type": "string",
+                            "example": "2025-10-20 08:11:05"
+                            },
+                            "percent": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "total_rows": {
+                            "type": "integer",
+                            "example": 250
+                            },
+                            "verified": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "unverified": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "ok": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "catch_all": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "disposable": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "invalid": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "unknown": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "reverify": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "credit": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "estimated_time_sec": {
+                            "type": "integer",
+                            "example": 0
+                            },
+                            "error": {
+                            "type": "string",
+                            "example": ""
+                            }
+                        }
+                        }
+                    }
+                    }
+                }
+                }
+            },
+            "400": {
+                "description": "Bad Request — Missing required parameters (subjectId, companyId, or campaignId)"
+            },
+            "401": {
+                "description": "Unauthorized — Invalid or missing token"
+            },
+            "404": {
+                "description": "Not Found — No prospect users found for the provided campaign"
+            },
+            "500": {
+                "description": "Internal Server Error — Failed to generate or send CSV file"
+            }
+            }
+        }
+        },
+        "/api/company/company/{companyId}/campaign/{campaignId}/subject/{subjectId}/verified-list/{fileId}": {
+            "get": {
+                "tags": ["Verified List"],
+                "summary": "Get all verified prospects by file ID",
+                "parameters": [
+                {
+                    "name": "companyId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the company to fetch verified list for"
+                },
+                {
+                    "name": "campaignId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the campaign to fetch verified list for"
+                },
+                {
+                    "name": "subjectId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "123" },
+                    "description": "Unique ID of the subject to fetch verified list for"
+                },
+                {
+                    "name": "fileId",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "string", "example": "29654233" },
+                    "description": "Unique file ID returned after email verification"
+                },
+                {
+                    "name": "page",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 1 },
+                    "required": false,
+                    "description": "Page number for pagination"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 10 },
+                    "required": false,
+                    "description": "Number of records per page"
+                },
+                {
+                    "name": "search.prospectUserName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "John Doe" },
+                    "required": false,
+                    "description": "Search by verified prospect name or email"
+                },
+                {
+                    "name": "filters.verificationStatus",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "verified" },
+                    "required": false,
+                    "description": "Filter by verification status"
+                },
+                {
+                    "name": "filters.companyName",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "ABC Industries Pvt. Ltd." },
+                    "required": false,
+                    "description": "Filter by company name"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "verifiedProspectId" },
+                    "required": false,
+                    "description": "Field to sort by"
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "asc/desc" },
+                    "required": false,
+                    "description": "Sort order (ascending or descending)"
+                }
+                ],
+                "responses": {
+                "200": { "description": "Verified prospect list fetched successfully" },
+                "400": { "description": "File ID is required" },
+                "401": { "description": "Unauthorized" },
+                "404": { "description": "Verified list not found" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/prospect-list-exports": {
+            "get": {
+                "tags": [
+                "Prospect Users"
+                ],
+                "summary": "Export Prospect Users by Campaign",
+                "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": false,
+                    "description": "Page number for pagination (default: 1)"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": false,
+                    "description": "Number of records per page (default: 1000)"
+                },
+                {
+                    "name": "filters.campaignId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": false,
+                    "description": "Filter by campaign ID"
+                },
+                {
+                    "name": "filters.companyId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": false,
+                    "description": "Filter by company ID"
+                },
+                {
+                    "name": "filters.subjectId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": false,
+                    "description": "Filter by subject ID"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "schema": {
+                    "type": "string"
+                    },
+                    "required": false,
+                    "description": "Search by name or email"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": {
+                    "type": "string",
+                    "example": "campaignId"
+                    },
+                    "required": false,
+                    "description": "Field to sort by"
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": {
+                    "type": "string",
+                    "example": "asc/desc"
+                    },
+                    "required": false,
+                    "description": "Sort order (ascending or descending)"
+                },
+                {
+                    "name": "campaignId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": true,
+                    "description": "Campaign ID to fetch prospect users from"
+                },
+                {
+                    "name": "companyId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": true,
+                    "description": "Company ID associated with the campaign"
+                },
+                {
+                    "name": "subjectId",
+                    "in": "query",
+                    "schema": {
+                    "type": "number"
+                    },
+                    "required": true,
+                    "description": "Subject ID linked to the campaign"
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Excel file with exported prospect users",
+                    "content": {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                        "schema": {
+                        "type": "string",
+                        "format": "binary"
+                        }
+                    }
+                    }
+                },
+                "404": {
+                    "description": "No prospect users found to export"
+                },
+                "401": {
+                    "description": "Unauthorized"
+                },
+                "500": {
+                    "description": "Internal Server Error"
+                }
+                }
+            }
+        },
+        "/api/company/verified-list/export/{companyId}/{campaignId}/{subjectId}/{fileId}": {
+            "get": {
+            "tags": [
+                "Verified List"
+            ],
+            "summary": "Export Verified List by File ID",
+            "description": "Export verified, non-verified, or all data to Excel based on verification status",
+            "parameters": [
+                {
+                "name": "companyId",
+                "in": "path",
+                "schema": {
+                    "type": "string"
+                },
+                "required": true,
+                "description": "Company ID"
+                },
+                {
+                "name": "campaignId",
+                "in": "path",
+                "schema": {
+                    "type": "string"
+                },
+                "required": true,
+                "description": "Campaign ID"
+                },
+                {
+                "name": "subjectId",
+                "in": "path",
+                "schema": {
+                    "type": "string"
+                },
+                "required": true,
+                "description": "Subject ID"
+                },
+                {
+                "name": "fileId",
+                "in": "path",
+                "schema": {
+                    "type": "string"
+                },
+                "required": true,
+                "description": "File ID to fetch verified list from"
+                },
+                {
+                "name": "type",
+                "in": "query",
+                "schema": {
+                    "type": "string",
+                    "enum": ["verified", "non-verified", "all"],
+                    "default": "all"
+                },
+                "required": false,
+                "description": "Type of data to export: verified (ok), non-verified (invalid), or all"
+                },
+                {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                    "type": "number",
+                    "default": 1
+                },
+                "required": false,
+                "description": "Page number for pagination (default: 1)"
+                },
+                {
+                "name": "limit",
+                "in": "query",
+                "schema": {
+                    "type": "number",
+                    "default": 1000
+                },
+                "required": false,
+                "description": "Number of records per page (default: 1000)"
+                },
+                {
+                "name": "filters.verificationStatus",
+                "in": "query",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by verification status (overrides type parameter)"
+                },
+                {
+                "name": "filters.companyName",
+                "in": "query",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by company name"
+                },
+                {
+                "name": "search",
+                "in": "query",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search by prospect user name or email"
+                },
+                {
+                "name": "search.prospectUserName",
+                "in": "query",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search by prospect user first name, last name, or email"
+                },
+                {
+                "name": "sortBy",
+                "in": "query",
+                "schema": {
+                    "type": "string",
+                    "example": "verifiedProspectId"
+                },
+                "required": false,
+                "description": "Field to sort by"
+                },
+                {
+                "name": "sortOrder",
+                "in": "query",
+                "schema": {
+                    "type": "string",
+                    "enum": ["asc", "desc"],
+                    "example": "desc"
+                },
+                "required": false,
+                "description": "Sort order (ascending or descending)"
+                }
+            ],
+            "responses": {
+                "200": {
+                "description": "Excel file with exported verified list",
+                "content": {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                    "schema": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                    }
+                }
+                },
+                "400": {
+                "description": "Bad Request - Missing required parameters",
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                        "code": {
+                            "type": "string"
+                        },
+                        "message": {
+                            "type": "string"
+                        }
+                        }
+                    },
+                    "example": {
+                        "code": "BAD_REQUEST",
+                        "message": "Missing required parameters: fileId, companyId, campaignId, or subjectId."
+                    }
+                    }
+                }
+                },
+                "404": {
+                "description": "Not Found - No verified list data found",
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                        "code": {
+                            "type": "string"
+                        },
+                        "message": {
+                            "type": "string"
+                        }
+                        }
+                    },
+                    "example": {
+                        "code": "NOT_FOUND",
+                        "message": "No verified list found for the given file."
+                    }
+                    }
+                }
+                },
+                "401": {
+                "description": "Unauthorized"
+                },
+                "500": {
+                "description": "Internal Server Error"
+                }
+            }
+            }
+        },
+        "/api/company/campaign-status/campaign/{campaignId}/company/{companyId}/subject/{subjectId}/file/{fileId}/template/{emailTemplateId}": {
+            "post": {
+                "tags": ["Campaign Email"],
+                "summary": "Send campaign emails to verified prospects",
+                "description": "This endpoint sends email campaigns to all verified prospects matching the specified campaign, company, subject, file, and email template criteria. It fetches verified email addresses and sends the designated email template to all recipients.",
+                "security": [
+                {
+                    "bearerAuth": []
+                }
+                ],
+                "parameters": [
+                {
+                    "name": "campaignId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer"
+                    },
+                    "example": 12,
+                    "description": "Unique ID of the campaign for which emails are being sent"
+                },
+                {
+                    "name": "companyId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer"
+                    },
+                    "example": 45,
+                    "description": "Unique ID of the company associated with the campaign"
+                },
+                {
+                    "name": "subjectId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer"
+                    },
+                    "example": 78,
+                    "description": "Unique ID of the subject (email content/topic context)"
+                },
+                {
+                    "name": "fileId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer"
+                    },
+                    "example": 23,
+                    "description": "Unique ID of the file associated with the campaign"
+                },
+                {
+                    "name": "emailTemplateId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                    "type": "integer"
+                    },
+                    "example": 56,
+                    "description": "Unique ID of the email template to be sent"
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Campaign emails sent successfully",
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": {
+                            "type": "string",
+                            "example": "SUCCESS"
+                            },
+                            "message": {
+                            "type": "string",
+                            "example": "Campaign emails sent successfully to 150 recipients."
+                            },
+                            "data": {
+                            "type": "object",
+                            "properties": {
+                                "campaignStatusId": {
+                                "type": "integer",
+                                "example": 89
+                                },
+                                "totalRecipients": {
+                                "type": "integer",
+                                "example": 150
+                                },
+                                "emailTemplate": {
+                                "type": "object",
+                                "properties": {
+                                    "templateName": {
+                                    "type": "string",
+                                    "example": "Welcome Campaign"
+                                    },
+                                    "emailSubject": {
+                                    "type": "string",
+                                    "example": "Welcome to Our Service!"
+                                    }
+                                }
+                                },
+                                "campaignStatus": {
+                                "type": "string",
+                                "example": "completed"
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": {
+                    "description": "Bad Request — Missing or invalid required parameters (campaignId, companyId, subjectId, fileId, or emailTemplateId)"
+                },
+                "401": {
+                    "description": "Unauthorized — Invalid or missing token"
+                },
+                "404": {
+                    "description": "Not Found — Email template not found or no verified prospects found for the given criteria"
+                },
+                "500": {
+                    "description": "Internal Server Error — Failed to send campaign emails"
+                }
+                }
+            }
+        },
+        "/api/company/campaign-statistics": {
+            "get": {
+                "tags": ["Campaign Statistics"],
+                "summary": "Get all Campaign Statistics",
+                "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 1 },
+                    "required": false
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 10 },
+                    "required": false
+                },
+                {
+                    "name": "filters.campaignStatusId",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "" },
+                    "required": false
+                },
+                {
+                    "name": "filters.statsStatus",
+                    "in": "query",
+                    "schema": { 
+                    "type": "string", 
+                    "enum": ["meaningful_data", "zeros_after_retries", "failed"],
+                    "example": "meaningful_data" 
+                    },
+                    "required": false
+                },
+                {
+                    "name": "filters.requests",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 10 },
+                    "required": false
+                },
+                {
+                    "name": "filters.delivered",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 8 },
+                    "required": false
+                },
+                {
+                    "name": "filters.opens",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 5 },
+                    "required": false
+                },
+                {
+                    "name": "filters.clicks",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 2 },
+                    "required": false
+                },
+                {
+                    "name": "filters.minRequests",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 1 },
+                    "required": false
+                },
+                {
+                    "name": "filters.maxRequests",
+                    "in": "query",
+                    "schema": { "type": "number", "example": 100 },
+                    "required": false
+                },
+                {
+                    "name": "filters.startDate",
+                    "in": "query",
+                    "schema": { "type": "string", "format": "date", "example": "2024-01-01" },
+                    "required": false
+                },
+                {
+                    "name": "filters.endDate",
+                    "in": "query",
+                    "schema": { "type": "string", "format": "date", "example": "2024-12-31" },
+                    "required": false
+                },
+                {
+                    "name": "search.statsRange",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "2024-01-01|2024-12-31" },
+                    "required": false
+                },
+                {
+                    "name": "include",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "campaignStatus" },
+                    "required": false
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "schema": { 
+                    "type": "string", 
+                    "enum": ["campaignStatisticId", "campaignStatusId", "requests", "delivered", "opens", "clicks", "createdAt", "updatedAt"],
+                    "example": "campaignStatisticId" 
+                    },
+                    "required": false
+                },
+                {
+                    "name": "sortOrder",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "asc/desc" },
+                    "required": false
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Campaign statistics list fetched successfully",
+                    "content": { 
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "page": { "type": "number", "example": 1 },
+                            "limit": { "type": "number", "example": 10 },
+                            "total": { "type": "number", "example": 50 },
+                            "totalPages": { "type": "number", "example": 5 },
+                            "data": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                "campaignStatisticId": { "type": "number", "example": 1 },
+                                "campaignStatusId": { "type": "number", "example": 123 },
+                                "brevoStats": { "type": "object" },
+                                "statsRange": { "type": "string", "example": "2024-01-01|2024-12-31" },
+                                "requests": { "type": "number", "example": 10 },
+                                "delivered": { "type": "number", "example": 8 },
+                                "hardBounces": { "type": "number", "example": 0 },
+                                "softBounces": { "type": "number", "example": 2 },
+                                "clicks": { "type": "number", "example": 3 },
+                                "uniqueClicks": { "type": "number", "example": 2 },
+                                "opens": { "type": "number", "example": 5 },
+                                "uniqueOpens": { "type": "number", "example": 4 },
+                                "spamReports": { "type": "number", "example": 0 },
+                                "blocked": { "type": "number", "example": 0 },
+                                "invalid": { "type": "number", "example": 0 },
+                                "unsubscribed": { "type": "number", "example": 1 },
+                                "loadedByProxy": { "type": "number", "example": 0 },
+                                "deferred": { "type": "number", "example": 0 },
+                                "error": { "type": "number", "example": 0 },
+                                "statsStatus": { "type": "string", "example": "meaningful_data" },
+                                "createdAt": { "type": "string", "format": "date-time" },
+                                "updatedAt": { "type": "string", "format": "date-time" }
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "401": { "description": "Unauthorized" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/campaign-statistics/{campaignStatusId}": {
+            "get": {
+                "tags": ["Campaign Statistics"],
+                "summary": "Get Campaign Statistics by Campaign Status ID",
+                "parameters": [
+                {
+                    "name": "campaignStatusId",
+                    "in": "path",
+                    "schema": { "type": "number", "example": 123 },
+                    "required": true
+                },
+                {
+                    "name": "include",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "campaignStatus" },
+                    "required": false
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Campaign statistics retrieved successfully",
+                    "content": { 
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "message": { "type": "string", "example": "Campaign statistics retrieved successfully." },
+                            "data": {
+                            "type": "object",
+                            "properties": {
+                                "campaignStatisticId": { "type": "number", "example": 1 },
+                                "campaignStatusId": { "type": "number", "example": 123 },
+                                "brevoStats": { "type": "object" },
+                                "statsRange": { "type": "string", "example": "2024-01-01|2024-12-31" },
+                                "requests": { "type": "number", "example": 10 },
+                                "delivered": { "type": "number", "example": 8 },
+                                "hardBounces": { "type": "number", "example": 0 },
+                                "softBounces": { "type": "number", "example": 2 },
+                                "clicks": { "type": "number", "example": 3 },
+                                "uniqueClicks": { "type": "number", "example": 2 },
+                                "opens": { "type": "number", "example": 5 },
+                                "uniqueOpens": { "type": "number", "example": 4 },
+                                "spamReports": { "type": "number", "example": 0 },
+                                "blocked": { "type": "number", "example": 0 },
+                                "invalid": { "type": "number", "example": 0 },
+                                "unsubscribed": { "type": "number", "example": 1 },
+                                "loadedByProxy": { "type": "number", "example": 0 },
+                                "deferred": { "type": "number", "example": 0 },
+                                "error": { "type": "number", "example": 0 },
+                                "statsStatus": { "type": "string", "example": "meaningful_data" },
+                                "createdAt": { "type": "string", "format": "date-time" },
+                                "updatedAt": { "type": "string", "format": "date-time" },
+                                "CampaignStatus": {
+                                "type": "object",
+                                "properties": {
+                                    "campaignStatusId": { "type": "number", "example": 123 },
+                                    "campaignId": { "type": "number", "example": 456 },
+                                    "companyId": { "type": "number", "example": 789 },
+                                    "subjectId": { "type": "number", "example": 101 },
+                                    "campaignStatus": { "type": "string", "example": "completed" },
+                                    "totalRecipients": { "type": "number", "example": 100 },
+                                    "successfulEmails": { "type": "number", "example": 95 },
+                                    "failedEmails": { "type": "number", "example": 5 }
+                                }
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": { "description": "Bad Request - Invalid campaignStatusId" },
+                "404": { "description": "Campaign statistics not found" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+         "/api/company/campaign-reports/{subjectId}": {
+            "get": {
+                "tags": ["Campaign Reports"],
+                "summary": "Get Campaign Statistics by Campaign Status ID",
+                "parameters": [
+                {
+                    "name": "subjectId",
+                    "in": "path",
+                    "schema": { "type": "number", "example": 123 },
+                    "required": true
+                },
+                {
+                    "name": "campaignId",
+                    "in": "path",
+                    "schema": { "type": "number", "example": 123 },
+                    "required": true
+                },
+                {
+                    "name": "include",
+                    "in": "query",
+                    "schema": { "type": "string", "example": "campaignStatus" },
+                    "required": false
+                }
+                ],
+                "responses": {
+                "200": {
+                    "description": "Campaign Report retrieved successfully",
+                    "content": {
+                    "application/json": {
+                        "schema": {
+                        "type": "object",
+                        "properties": {
+                            "code": { "type": "string", "example": "SUCCESS" },
+                            "message": { "type": "string", "example": "Campaign Report retrieved successfully." },
+                            "data": {
+                            "type": "object",
+                            "properties": {
+                                "campaignStatisticId": { "type": "number", "example": 1 },
+                                "campaignStatusId": { "type": "number", "example": 123 },
+                                "brevoStats": { "type": "object" },
+                                "statsRange": { "type": "string", "example": "2024-01-01|2024-12-31" },
+                                "requests": { "type": "number", "example": 10 },
+                                "delivered": { "type": "number", "example": 8 },
+                                "hardBounces": { "type": "number", "example": 0 },
+                                "softBounces": { "type": "number", "example": 2 },
+                                "clicks": { "type": "number", "example": 3 },
+                                "uniqueClicks": { "type": "number", "example": 2 },
+                                "opens": { "type": "number", "example": 5 },
+                                "uniqueOpens": { "type": "number", "example": 4 },
+                                "spamReports": { "type": "number", "example": 0 },
+                                "blocked": { "type": "number", "example": 0 },
+                                "invalid": { "type": "number", "example": 0 },
+                                "unsubscribed": { "type": "number", "example": 1 },
+                                "loadedByProxy": { "type": "number", "example": 0 },
+                                "deferred": { "type": "number", "example": 0 },
+                                "error": { "type": "number", "example": 0 },
+                                "statsStatus": { "type": "string", "example": "meaningful_data" },
+                                "createdAt": { "type": "string", "format": "date-time" },
+                                "updatedAt": { "type": "string", "format": "date-time" },
+                                "CampaignStatus": {
+                                "type": "object",
+                                "properties": {
+                                    "campaignStatusId": { "type": "number", "example": 123 },
+                                    "campaignId": { "type": "number", "example": 456 },
+                                    "companyId": { "type": "number", "example": 789 },
+                                    "subjectId": { "type": "number", "example": 101 },
+                                    "campaignStatus": { "type": "string", "example": "completed" },
+                                    "totalRecipients": { "type": "number", "example": 100 },
+                                    "successfulEmails": { "type": "number", "example": 95 },
+                                    "failedEmails": { "type": "number", "example": 5 }
+                                }
+                                }
+                            }
+                            }
+                        }
+                        }
+                    }
+                    }
+                },
+                "400": { "description": "Bad Request - Invalid campaignStatusId" },
+                "404": { "description": "Campaign statistics not found" },
+                "500": { "description": "Internal Server Error" }
+                }
+            }
+        },
+        "/api/company/mail-logs/{subjectId}": {
+            "get": {
+                    "tags": ["Mail Logs"],
+                    "summary": "Get Mail Logs by Subject ID with Brevo Integration",
+                    "description": "Fetches mail logs for a specific subject ID. Automatically syncs with Brevo API and stores events in the database before returning results.",
+                    "parameters": [
+                        {
+                            "name": "subjectId",
+                            "in": "path",
+                            "schema": { "type": "number", "example": 123 },
+                            "required": true,
+                            "description": "Subject ID to filter mail logs"
+                        },
+                        {
+                            "name": "page",
+                            "in": "query",
+                            "schema": { "type": "number", "example": 1 },
+                            "required": false,
+                            "description": "Page number for pagination"
+                        },
+                        {
+                            "name": "limit",
+                            "in": "query",
+                            "schema": { "type": "number", "example": 60 },
+                            "required": false,
+                            "description": "Number of items per page"
+                        },
+                        {
+                            "name": "filters[eventLog]",
+                            "in": "query",
+                            "schema": { "type": "string", "example": "delivered" },
+                            "required": false,
+                            "description": "Filter by event type (e.g., delivered, opened, clicked)"
+                        },
+                        {
+                            "name": "filters[campaignStatusId]",
+                            "in": "query",
+                            "schema": { "type": "number", "example": 456 },
+                            "required": false,
+                            "description": "Filter by campaign status ID"
+                        },
+                        {
+                            "name": "search[mailLog]",
+                            "in": "query",
+                            "schema": { "type": "string", "example": "example@email.com" },
+                            "required": false,
+                            "description": "Search by email address"
+                        },
+                        {
+                            "name": "search[tagLog]",
+                            "in": "query",
+                            "schema": { "type": "string", "example": "campaign_status_123" },
+                            "required": false,
+                            "description": "Search by tag"
+                        },
+                        {
+                            "name": "sortBy",
+                            "in": "query",
+                            "schema": { "type": "string", "example": "dateLog" },
+                            "required": false,
+                            "description": "Field to sort by"
+                        },
+                        {
+                            "name": "sortOrder",
+                            "in": "query",
+                            "schema": { "type": "string", "enum": ["asc", "desc"], "example": "desc" },
+                            "required": false,
+                            "description": "Sort order"
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Mail logs retrieved successfully",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": { "type": "string", "example": "SUCCESS" },
+                                            "page": { "type": "number", "example": 1 },
+                                            "limit": { "type": "number", "example": 60 },
+                                            "total": { "type": "number", "example": 150 },
+                                            "totalPages": { "type": "number", "example": 3 },
+                                            "data": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "mailLogsId": { "type": "number", "example": 1 },
+                                                        "campaignStatusId": { "type": "number", "example": 456 },
+                                                        "brevomailLogsStats": { 
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "email": { "type": "string", "example": "amarkantn@301io.com" },
+                                                                "date": { "type": "string", "format": "date-time", "example": "2025-11-06T07:43:26.000+01:00" },
+                                                                "subject": { "type": "string", "example": "test" },
+                                                                "messageId": { "type": "string", "example": "<76863adc-360d-8abe-3fa2-707bffb44bdd@gmail.com>" },
+                                                                "event": { "type": "string", "example": "delivered" },
+                                                                "tag": { "type": "string", "example": "campaign_status_43" },
+                                                                "ip": { "type": "string", "example": "77.32.148.23" },
+                                                                "from": { "type": "string", "example": "deshmukhabhishek7020@8520432.brevosend.com" }
+                                                            }
+                                                        },
+                                                        "mailLog": { "type": "string", "example": "amarkantn@301io.com" },
+                                                        "dateLog": { "type": "number", "example": 1730879006000 },
+                                                        "subjectId": { "type": "number", "example": 123 },
+                                                        "eventLog": { "type": "string", "example": "delivered" },
+                                                        "tagLog": { "type": "string", "example": "campaign_status_43" },
+                                                        "createdAt": { "type": "string", "format": "date-time" },
+                                                        "updatedAt": { "type": "string", "format": "date-time" },
+                                                        "_meta": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "brevoEventsFetched": { "type": "number", "example": 2500 },
+                                                                "mailLogsUpserted": { "type": "number", "example": 45 },
+                                                                "brevoFetchError": { "type": "string", "example": null }
+                                                            }
+                                                        },
+                                                        "campaignStatus": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "campaignStatusId": { "type": "number", "example": 456 },
+                                                                "createdAt": { "type": "string", "format": "date-time" }
+                                                            }
+                                                        },
+                                                        "subject": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "subjectId": { "type": "number", "example": 123 },
+                                                                "subjectName": { "type": "string", "example": "Test Campaign Subject" },
+                                                                "subjectSummary": { "type": "string", "example": "Test email campaign" }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "filters": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "subjectId": { "type": "number", "example": 123 },
+                                                    "eventLog": { "type": "string", "example": "delivered" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "400": { 
+                            "description": "Bad Request - Invalid subjectId or parameters",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": { "type": "string", "example": "INVALID_INPUT" },
+                                            "message": { "type": "string", "example": "subjectId is required" }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "404": { 
+                            "description": "Not Found - No mail logs found for the given subjectId",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": { "type": "string", "example": "NOT_FOUND" },
+                                            "message": { "type": "string", "example": "No mail logs found for subjectId: 123" }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "500": { 
+                            "description": "Internal Server Error",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": { "type": "string", "example": "INTERNAL_ERROR" },
+                                            "message": { "type": "string", "example": "An unexpected error occurred" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+            }
+        },
+        "/api/company/fetch-dashboard-metrics": {
+        "get": {
+            "tags": ["Dashboard Metrics"],
+            "summary": "Get Dashboard Metrics with Brevo Integration",
+            "description": "Fetches aggregated email statistics from Brevo API, stores them in the database, and returns dashboard metrics with pagination and filtering.",
+            "parameters": [
+            {
+                "name": "startDate",
+                "in": "query",
+                "schema": { "type": "string", "format": "date", "example": "2025-01-01" },
+                "required": false,
+                "description": "Start date for fetching fresh Brevo data (YYYY-MM-DD)"
+            },
+            {
+                "name": "endDate",
+                "in": "query",
+                "schema": { "type": "string", "format": "date", "example": "2025-11-07" },
+                "required": false,
+                "description": "End date for fetching fresh Brevo data (YYYY-MM-DD)"
+            },
+            {
+                "name": "page",
+                "in": "query",
+                "schema": { "type": "number", "example": 1 },
+                "required": false,
+                "description": "Page number for pagination"
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "schema": { "type": "number", "example": 60 },
+                "required": false,
+                "description": "Number of items per page"
+            },
+            {
+                "name": "filters[startDate]",
+                "in": "query",
+                "schema": { "type": "string", "format": "date", "example": "2025-01-01" },
+                "required": false,
+                "description": "Filter stored reports by creation date start"
+            },
+            {
+                "name": "filters[endDate]",
+                "in": "query",
+                "schema": { "type": "string", "format": "date", "example": "2025-11-07" },
+                "required": false,
+                "description": "Filter stored reports by creation date end"
+            },
+            {
+                "name": "filters[range]",
+                "in": "query",
+                "schema": { "type": "string", "example": "2025-08-09|2025-11-07" },
+                "required": false,
+                "description": "Filter by report date range"
+            },
+            {
+                "name": "search[range]",
+                "in": "query",
+                "schema": { "type": "string", "example": "2025-11" },
+                "required": false,
+                "description": "Search in report date ranges"
+            },
+            {
+                "name": "sortBy",
+                "in": "query",
+                "schema": { "type": "string", "example": "createdAt" },
+                "required": false,
+                "description": "Field to sort by"
+            },
+            {
+                "name": "sortOrder",
+                "in": "query",
+                "schema": { "type": "string", "enum": ["asc", "desc"], "example": "desc" },
+                "required": false,
+                "description": "Sort order"
+            }
+            ],
+            "responses": {
+            "200": {
+                "description": "Dashboard metrics retrieved successfully",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": { "type": "string", "example": "SUCCESS" },
+                        "page": { "type": "number", "example": 1 },
+                        "limit": { "type": "number", "example": 60 },
+                        "total": { "type": "number", "example": 150 },
+                        "totalPages": { "type": "number", "example": 3 },
+                        "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                            "reportId": { "type": "number", "example": 1 },
+                            "range": { "type": "string", "example": "2025-08-09|2025-11-07" },
+                            "requests": { "type": "number", "example": 131 },
+                            "delivered": { "type": "number", "example": 111 },
+                            "hardBounces": { "type": "number", "example": 1 },
+                            "softBounces": { "type": "number", "example": 0 },
+                            "clicks": { "type": "number", "example": 0 },
+                            "uniqueClicks": { "type": "number", "example": 0 },
+                            "opens": { "type": "number", "example": 56 },
+                            "uniqueOpens": { "type": "number", "example": 49 },
+                            "spamReports": { "type": "number", "example": 0 },
+                            "blocked": { "type": "number", "example": 19 },
+                            "invalid": { "type": "number", "example": 0 },
+                            "unsubscribed": { "type": "number", "example": 0 },
+                            "loadedByProxy": { "type": "number", "example": 0 },
+                            "deferred": { "type": "number", "example": 0 },
+                            "error": { "type": "number", "example": 0 },
+                            "rawResponse": { 
+                                "type": "object",
+                                "properties": {
+                                "range": { "type": "string", "example": "2025-08-09|2025-11-07" },
+                                "requests": { "type": "number", "example": 131 },
+                                "delivered": { "type": "number", "example": 111 },
+                                "hardBounces": { "type": "number", "example": 1 },
+                                "softBounces": { "type": "number", "example": 0 },
+                                "clicks": { "type": "number", "example": 0 },
+                                "uniqueClicks": { "type": "number", "example": 0 },
+                                "opens": { "type": "number", "example": 56 },
+                                "uniqueOpens": { "type": "number", "example": 49 },
+                                "spamReports": { "type": "number", "example": 0 },
+                                "blocked": { "type": "number", "example": 19 },
+                                "invalid": { "type": "number", "example": 0 },
+                                "unsubscribed": { "type": "number", "example": 0 },
+                                "loadedByProxy": { "type": "number", "example": 0 },
+                                "deferred": { "type": "number", "example": 0 },
+                                "error": { "type": "number", "example": 0 }
+                                }
+                            },
+                            "createdAt": { "type": "string", "format": "date-time" },
+                            "updatedAt": { "type": "string", "format": "date-time" },
+                            "_meta": {
+                                "type": "object",
+                                "properties": {
+                                "freshData": { "type": "boolean", "example": true },
+                                "updateError": { "type": "string", "example": null },
+                                "latestFetch": { "type": "object", "example": null },
+                                "justFetched": { "type": "boolean", "example": true }
+                                }
+                            }
+                            }
+                        }
+                        },
+                        "filters": {
+                        "type": "object",
+                        "properties": {
+                            "startDate": { "type": "string", "example": "2025-01-01" },
+                            "endDate": { "type": "string", "example": "2025-11-07" },
+                            "range": { "type": "string", "example": "2025-08-09|2025-11-07" }
+                        }
+                        }
+                    }
+                    }
+                }
+                }
+            },
+            "400": {
+                "description": "Bad Request - Invalid parameters",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": { "type": "string", "example": "INVALID_INPUT" },
+                        "message": { "type": "string", "example": "Invalid date format" }
+                    }
+                    }
+                }
+                }
+            },
+            "404": {
+                "description": "Not Found - No dashboard metrics found",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": { "type": "string", "example": "NOT_FOUND" },
+                        "message": { "type": "string", "example": "No dashboard metrics found for the given criteria" }
+                    }
+                    }
+                }
+                }
+            },
+            "500": {
+                "description": "Internal Server Error",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": { "type": "string", "example": "INTERNAL_ERROR" },
+                        "message": { "type": "string", "example": "An unexpected error occurred while fetching dashboard metrics" }
+                    }
+                    }
+                }
+                }
+            }
+            }
+        }
+        },
+        "/api/company/report/campaign-statistics-exports": {
+        "get": {
+            "tags": [
+            "Campaign Statistics"
+            ],
+            "parameters": [
+            {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                "type": "number",
+                "example": 1
+                },
+                "required": false
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "schema": {
+                "type": "number",
+                "example": 1000
+                },
+                "required": false
+            },
+            {
+                "name": "filters.companyId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Client ID",
+                "required": false
+            },
+            {
+                "name": "filters.campaignId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Campaign ID",
+                "required": false
+            },
+            {
+                "name": "filters.subjectId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Subject ID",
+                "required": false
+            },
+            {
+                "name": "filters.jobFunctionId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Function ID",
+                "required": false
+            },
+            {
+                "name": "filters.jobLevelId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Level ID",
+                "required": false
+            },
+            {
+                "name": "filters.industryId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Industry ID",
+                "required": false
+            },
+            {
+                "name": "filters.regionId",
+                "in": "query",
+                "schema": {
+                "type": "number"
+                },
+                "description": "Filter by Region ID",
+                "required": false
+            },
+            {
+                "name": "filters.campaignStatus",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "enum": ["in_progress", "completed", "pending", "failed", "completed_with_errors"]
+                },
+                "description": "Filter by Campaign Status",
+                "required": false
+            },
+            {
+                "name": "filters.statsStatus",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "enum": ["meaningful_data", "zeros_after_retries", "failed"]
+                },
+                "description": "Filter by Statistics Status",
+                "required": false
+            },
+            {
+                "name": "filters.dateFrom",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "format": "date",
+                "example": "2024-01-01"
+                },
+                "description": "Filter by Date From (YYYY-MM-DD)",
+                "required": false
+            },
+            {
+                "name": "filters.dateTo",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "format": "date",
+                "example": "2024-12-31"
+                },
+                "description": "Filter by Date To (YYYY-MM-DD)",
+                "required": false
+            },
+            {
+                "name": "search.campaignName",
+                "in": "query",
+                "schema": {
+                "type": "string"
+                },
+                "description": "Search by Campaign Name",
+                "required": false
+            },
+            {
+                "name": "search.companyName",
+                "in": "query",
+                "schema": {
+                "type": "string"
+                },
+                "description": "Search by Client Name",
+                "required": false
+            },
+            {
+                "name": "search.subjectName",
+                "in": "query",
+                "schema": {
+                "type": "string"
+                },
+                "description": "Search by Subject Name",
+                "required": false
+            },
+            {
+                "name": "sortBy",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "example": "campaignStatusId",
+                "enum": [
+                    "campaignStatusId",
+                    "campaignId",
+                    "companyId",
+                    "subjectId",
+                    "campaignStatus",
+                    "createdAt",
+                    "updatedAt"
+                ]
+                },
+                "description": "Field to sort by",
+                "required": false
+            },
+            {
+                "name": "sortOrder",
+                "in": "query",
+                "schema": {
+                "type": "string",
+                "example": "desc",
+                "enum": ["asc", "desc"]
+                },
+                "description": "Sort order",
+                "required": false
+            },
+            {
+                "name": "include",
+                "in": "query",
+                "schema": {
+                "type": "string"
+                },
+                "description": "Include related models",
+                "required": false
+            }
+            ],
+            "summary": "Export Campaign Statistics to Excel",
+            "description": "Exports campaign statistics data to Excel file with filtering and search capabilities",
+            "responses": {
+            "200": {
+                "description": "Excel file downloaded successfully",
+                "content": {
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                    "schema": {
+                    "type": "string",
+                    "format": "binary"
+                    }
+                }
+                }
+            },
+            "400": {
+                "description": "Bad Request - Invalid parameters"
+            },
+            "401": {
+                "description": "Unauthorized"
+            },
+            "404": {
+                "description": "No data found to export",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": {
+                        "type": "string",
+                        "example": "NOT_FOUND"
+                        },
+                        "message": {
+                        "type": "string",
+                        "example": "No data found to export"
+                        }
+                    }
+                    }
+                }
+                }
+            },
+            "500": {
+                "description": "Internal Server Error",
+                "content": {
+                "application/json": {
+                    "schema": {
+                    "type": "object",
+                    "properties": {
+                        "code": {
+                        "type": "string",
+                        "example": "INTERNAL_ERROR"
+                        },
+                        "message": {
+                        "type": "string",
+                        "example": "Error generating export"
+                        },
+                        "error": {
+                        "type": "string",
+                        "example": "Detailed error message"
+                        }
+                    }
+                    }
+                }
+                }
+            }
+            }
+        }
+     },
+     "/api/company/dashboard/metrics": {
+        "get": {
+            "tags": ["Dashboard"],
+            "summary": "Get dashboard metrics and campaign statistics",
+            "parameters": [
+                { 
+                    "name": "page", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "number", 
+                        "example": 1 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "limit", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "number", 
+                        "example": 10 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.campaignStatisticId", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.campaignStatusId", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.statsStatus", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "enum": ["meaningful_data", "zeros_after_retries", "failed"],
+                        "example": "meaningful_data" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.campaignStatus", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "enum": ["in_progress", "completed", "pending", "failed", "completed_with_errors"],
+                        "example": "completed" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.companyId", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.campaignId", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "filters.subjectId", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "search.subjectName", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "search.companyName", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "search.campaignName", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "sortBy", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "campaignStatisticId" 
+                    }, 
+                    "required": false 
+                },
+                { 
+                    "name": "sortOrder", 
+                    "in": "query", 
+                    "schema": { 
+                        "type": "string", 
+                        "example": "asc/desc" 
+                    }, 
+                    "required": false 
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Dashboard metrics fetched successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": "SUCCESS"
+                                    },
+                                    "page": {
+                                        "type": "number",
+                                        "example": 1
+                                    },
+                                    "limit": {
+                                        "type": "number",
+                                        "example": 10
+                                    },
+                                    "total": {
+                                        "type": "number",
+                                        "example": 150
+                                    },
+                                    "totalPages": {
+                                        "type": "number",
+                                        "example": 15
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "properties": {
+                                            "metrics": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "totalEmailsSent": {
+                                                        "type": "number",
+                                                        "example": 150000
+                                                    },
+                                                    "deliveryRate": {
+                                                        "type": "number",
+                                                        "format": "float",
+                                                        "example": 96.67
+                                                    },
+                                                    "openRate": {
+                                                        "type": "number",
+                                                        "format": "float",
+                                                        "example": 24.50
+                                                    },
+                                                    "clickRate": {
+                                                        "type": "number",
+                                                        "format": "float",
+                                                        "example": 8.33
+                                                    },
+                                                    "unsubscribes": {
+                                                        "type": "number",
+                                                        "example": 150
+                                                    },
+                                                    "bounceRate": {
+                                                        "type": "number",
+                                                        "format": "float",
+                                                        "example": 3.33
+                                                    },
+                                                    "detailedMetrics": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "delivered": {
+                                                                "type": "number",
+                                                                "example": 145000
+                                                            },
+                                                            "hardBounces": {
+                                                                "type": "number",
+                                                                "example": 1000
+                                                            },
+                                                            "softBounces": {
+                                                                "type": "number",
+                                                                "example": 4000
+                                                            },
+                                                            "totalBounces": {
+                                                                "type": "number",
+                                                                "example": 5000
+                                                            },
+                                                            "clicks": {
+                                                                "type": "number",
+                                                                "example": 12000
+                                                            },
+                                                            "uniqueClicks": {
+                                                                "type": "number",
+                                                                "example": 10000
+                                                            },
+                                                            "opens": {
+                                                                "type": "number",
+                                                                "example": 35500
+                                                            },
+                                                            "uniqueOpens": {
+                                                                "type": "number",
+                                                                "example": 30000
+                                                            },
+                                                            "spamReports": {
+                                                                "type": "number",
+                                                                "example": 50
+                                                            },
+                                                            "blocked": {
+                                                                "type": "number",
+                                                                "example": 200
+                                                            },
+                                                            "invalid": {
+                                                                "type": "number",
+                                                                "example": 150
+                                                            },
+                                                            "loadedByProxy": {
+                                                                "type": "number",
+                                                                "example": 500
+                                                            },
+                                                            "deferred": {
+                                                                "type": "number",
+                                                                "example": 300
+                                                            },
+                                                            "error": {
+                                                                "type": "number",
+                                                                "example": 100
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "campaignStatistics": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "campaignStatisticId": {
+                                                            "type": "number",
+                                                            "example": 1
+                                                        },
+                                                        "requests": {
+                                                            "type": "number",
+                                                            "example": 15000
+                                                        },
+                                                        "delivered": {
+                                                            "type": "number",
+                                                            "example": 14500
+                                                        },
+                                                        "hardBounces": {
+                                                            "type": "number",
+                                                            "example": 50
+                                                        },
+                                                        "softBounces": {
+                                                            "type": "number",
+                                                            "example": 450
+                                                        },
+                                                        "clicks": {
+                                                            "type": "number",
+                                                            "example": 1200
+                                                        },
+                                                        "uniqueClicks": {
+                                                            "type": "number",
+                                                            "example": 800
+                                                        },
+                                                        "opens": {
+                                                            "type": "number",
+                                                            "example": 4500
+                                                        },
+                                                        "uniqueOpens": {
+                                                            "type": "number",
+                                                            "example": 3000
+                                                        },
+                                                        "unsubscribed": {
+                                                            "type": "number",
+                                                            "example": 15
+                                                        },
+                                                        "campaignStatus": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "campaignStatusId": {
+                                                                    "type": "number",
+                                                                    "example": 1
+                                                                },
+                                                                "campaignStatus": {
+                                                                    "type": "string",
+                                                                    "example": "completed"
+                                                                },
+                                                                "subject": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "subjectId": {
+                                                                            "type": "number",
+                                                                            "example": 1
+                                                                        },
+                                                                        "subjectName": {
+                                                                            "type": "string",
+                                                                            "example": "Summer Sale Campaign"
+                                                                        },
+                                                                        "subjectSummary": {
+                                                                            "type": "string",
+                                                                            "example": "Promotional campaign"
+                                                                        },
+                                                                        "company": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "companyId": {
+                                                                                    "type": "number",
+                                                                                    "example": 1
+                                                                                },
+                                                                                "companyName": {
+                                                                                    "type": "string",
+                                                                                    "example": "TechCorp Inc"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "campaign": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "campaignId": {
+                                                                                    "type": "number",
+                                                                                    "example": 1
+                                                                                },
+                                                                                "campaignName": {
+                                                                                    "type": "string",
+                                                                                    "example": "Summer 2024 Promotion"
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "filters": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": { 
+                    "description": "Unauthorized" 
+                },
+                "500": { 
+                    "description": "Internal Server Error" 
+                }
+            }
+        }
+    }
+    }
+}
